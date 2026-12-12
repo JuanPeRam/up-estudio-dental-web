@@ -12,21 +12,27 @@ interface Props {
   member: CollectionEntry<"equipo">;
   /** La primera foto de la página se carga sin esperar. */
   eager?: boolean;
+  /** Fila breve de la portada: retrato pequeño, nombre y especialidades, sin biografía. */
+  compact?: boolean;
 }
-const { member, eager = false } = Astro.props;
+const { member, eager = false, compact = false } = Astro.props;
 const d = member.data;
 ---
 
-<a class="up-eq-person" href={memberPath(member.id)} id={member.id}>
+<a class:list={["up-eq-person", compact && "is-compact"]} href={memberPath(member.id)} id={compact ? undefined : member.id}>
   <div class="up-eq-photo" style={portraitTransition(member.id)}>
-    <Image src={d.retrato} alt="" widths={retratoFila.widths} sizes={retratoFila.sizes} quality={retratoFila.quality} loading={eager ? "eager" : "lazy"} />
+    <Image src={d.retrato} alt="" widths={retratoFila.widths} sizes={compact ? "96px" : retratoFila.sizes} quality={retratoFila.quality} loading={eager ? "eager" : "lazy"} />
   </div>
   <div class="up-eq-id">
     <h3 class="up-eq-name">{d.nombre}</h3>
     {d.especialidades.length > 0 && <ul class="up-eq-spec">{d.especialidades.map((e) => <li>{e}</li>)}</ul>}
   </div>
-  <div class="up-eq-text">
-    <p class="up-small">{d.biografia}</p>
-    <span class="up-eq-more">Ver su perfil<Icon name="arrow-right" class="up-icon" /></span>
-  </div>
+  {compact ? (
+    <span class="up-eq-go" aria-hidden="true"><Icon name="arrow-right" class="up-icon" /></span>
+  ) : (
+    <div class="up-eq-text">
+      <p class="up-small">{d.biografia}</p>
+      <span class="up-eq-more">Ver su perfil<Icon name="arrow-right" class="up-icon" /></span>
+    </div>
+  )}
 </a>

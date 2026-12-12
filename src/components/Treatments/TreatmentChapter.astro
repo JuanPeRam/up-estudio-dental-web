@@ -47,44 +47,42 @@ const Title = full ? "h2" : "h3";
       <Title class="up-cap-title">{d.titulo}</Title>
       <p class="up-cap-solves">{d.resuelve || d.resumen}</p>
       {full && d.paraQuien && <p class="up-cap-who"><b>Para quién.</b> {d.paraQuien}</p>}
-      <ul class="up-chips">
+      <dl class="up-cap-facts">
         {datos.map((x) => (
-          <li class="up-chip">
-            <span class="up-chip-ic"><Icon name={x.icono === "calendar" ? "calendar" : x.icono} /></span>
-            <span><small>{x.etiqueta}</small><b>{x.valor}</b></span>
-          </li>
+          <div>
+            <Icon name={x.icono} class="up-icon" />
+            <dt>{x.etiqueta}</dt>
+            <dd>{x.valor}</dd>
+          </div>
         ))}
         {d.tecnologia?.valor && (
-          <li class="up-chip is-tech">
-            <span class="up-chip-ic"><Icon name={d.tecnologia.icono} /></span>
-            <span><small>{d.tecnologia.etiqueta}</small><b>{d.tecnologia.valor}</b></span>
-          </li>
+          <div>
+            <Icon name={d.tecnologia.icono} class="up-icon" />
+            <dt>{d.tecnologia.etiqueta}</dt>
+            <dd>{d.tecnologia.valor}</dd>
+          </div>
         )}
-      </ul>
-      {full ? (
-        <div class="up-cap-btns">
-          <Button href={whatsappLink(mensaje)} icon="whatsapp" external aria-label={`Pedir revisión gratuita para ${d.titulo} por WhatsApp (se abre en otra pestaña)`}>Pedir revisión gratuita</Button>
-          <Button href={c.href} variant="secondary" iconAfter="arrow-right" aria-label={`Ver tratamiento: ${d.titulo}`}>Ver tratamiento</Button>
-        </div>
-      ) : (
-        <div class="up-cap-foot">
-          {c.profesionales.length > 0 && (
-            <ul class="up-pros is-inline">
-              {c.profesionales.map((p) => (
-                <li class="up-pro">
-                  <span class="up-pro-av"><Image src={p.retrato} alt="" widths={[96, 144]} sizes="48px" quality={75} /></span>
-                  <span><b>{p.nombre}</b>{p.nota && <span>{p.nota}</span>}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-          <Button href={c.href} variant="secondary" iconAfter="arrow-right" aria-label={`Ver tratamiento: ${d.titulo}`}>Ver tratamiento</Button>
-        </div>
+      </dl>
+      {c.profesionales.length > 0 && (
+        <ul class="up-pros is-inline" aria-label="Quién te atiende">
+          {c.profesionales.map((p) => (
+            <li>
+              <a class="up-pro" href={`/equipo/${p.id}`}>
+                <span class="up-pro-av is-lg"><Image src={p.retrato} alt="" widths={[128, 192]} sizes="64px" quality={75} /></span>
+                <span><b>{p.nombre}</b>{p.nota && <span>{p.nota}</span>}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       )}
+      <div class="up-cap-btns">
+        {full && <Button href={whatsappLink(mensaje)} icon="whatsapp" external aria-label={`Pedir revisión gratuita para ${d.titulo} por WhatsApp (se abre en otra pestaña)`}>Pedir revisión gratuita</Button>}
+        <Button href={c.href} variant="secondary" iconAfter="arrow-right" aria-label={`Ver tratamiento: ${d.titulo}`}>Ver tratamiento</Button>
+      </div>
     </div>
   </div>
 
-  {full && (pasos.length > 0 || c.destacada || c.profesionales.length > 0) && (
+  {full && (pasos.length > 0 || c.destacada) && (
     <div class="up-cap-bottom">
       {pasos.length > 0 && (
         <div>
@@ -98,25 +96,14 @@ const Title = full ? "h2" : "h3";
       )}
       {c.destacada && (
         <div class="up-cap-faq">
-          <h3 class="up-cap-h3">Lo que más nos preguntan</h3>
-          <p class="up-cap-q">{c.destacada.pregunta}</p>
-          <p>{c.destacada.respuesta}</p>
-          {c.destacada.mas && <a class="up-link up-cap-more" href={`${c.href}#preguntas`} aria-label={`Más preguntas sobre ${d.titulo}`}>Más preguntas <Icon name="arrow-right" class="up-icon" /></a>}
-        </div>
-      )}
-      {c.profesionales.length > 0 && (
-        <div>
-          <h3 class="up-cap-h3">Quién te atiende</h3>
-          <ul class="up-pros">
-            {c.profesionales.map((p) => (
-              <li>
-                <a class="up-pro" href={`/equipo/${p.id}`}>
-                  <span class="up-pro-av is-lg"><Image src={p.retrato} alt="" widths={[128, 192]} sizes="64px" quality={75} /></span>
-                  <span><b>{p.nombre}</b>{p.nota && <span>{p.nota}</span>}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div>
+            <h3 class="up-cap-h3">Lo que más nos preguntan</h3>
+            <p class="up-cap-q">{c.destacada.pregunta}</p>
+          </div>
+          <div>
+            <p>{c.destacada.respuesta}</p>
+            {c.destacada.mas && <a class="up-link up-cap-more" href={`${c.href}#preguntas`} aria-label={`Más preguntas sobre ${d.titulo}`}>Más preguntas <Icon name="arrow-right" class="up-icon" /></a>}
+          </div>
         </div>
       )}
     </div>
