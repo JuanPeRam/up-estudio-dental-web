@@ -41,3 +41,15 @@ export async function getCapitulos() {
   });
 }
 export type Capitulo = Awaited<ReturnType<typeof getCapitulos>>[number];
+
+/**
+ * Quién hace cada tratamiento, leído del campo «Quién lo atiende» de cada ficha de tratamiento.
+ * Sirve en los dos sentidos: los tratamientos de una persona (su ficha) y el cuadro «cada tratamiento,
+ * con su especialista» de /equipo. Solo salen los tratamientos que tienen a alguien asignado.
+ */
+export async function getQuienAtiende() {
+  const capitulos = await getCapitulos();
+  return capitulos
+    .filter((c) => c.profesionales.length > 0)
+    .map((c) => ({ id: c.id, titulo: c.data.titulo, resumen: c.data.resumen, href: c.href, profesionales: c.profesionales }));
+}

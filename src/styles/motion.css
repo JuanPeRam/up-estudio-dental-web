@@ -82,7 +82,7 @@
   /* ---------- Cambio de página: el retrato viaja de la tarjeta a la ficha ---------- */
   .up-nav { view-transition-name: site-nav; }
   .up-mbar { view-transition-name: site-mbar; }
-  .up-cutout-photo { view-transition-name: var(--vt, none); view-transition-class: retrato; }
+  .up-cutout-photo, .up-eq-photo { view-transition-name: var(--vt, none); view-transition-class: retrato; }
   ::view-transition-group(.retrato) { animation-duration: var(--duration-slow); animation-timing-function: var(--ease-out); }
 }
 

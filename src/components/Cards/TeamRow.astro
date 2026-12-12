@@ -1,0 +1,32 @@
+---
+// Presentación de una persona en /equipo: retrato a un lado y, al otro, quién es contado con calma
+// (nombre, a qué se dedica y su biografía entera). Todo el bloque es un enlace a su ficha.
+// Los datos se editan en /keystatic (colección «Equipo»).
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import { memberPath, portraitTransition } from "@/constants/pages";
+import { retratoFila } from "@/constants/imagenes";
+
+interface Props {
+  member: CollectionEntry<"equipo">;
+  /** La primera foto de la página se carga sin esperar. */
+  eager?: boolean;
+}
+const { member, eager = false } = Astro.props;
+const d = member.data;
+---
+
+<a class="up-eq-person" href={memberPath(member.id)} id={member.id}>
+  <div class="up-eq-photo" style={portraitTransition(member.id)}>
+    <Image src={d.retrato} alt="" widths={retratoFila.widths} sizes={retratoFila.sizes} quality={retratoFila.quality} loading={eager ? "eager" : "lazy"} />
+  </div>
+  <div class="up-eq-id">
+    <h3 class="up-eq-name">{d.nombre}</h3>
+    {d.especialidades.length > 0 && <ul class="up-eq-spec">{d.especialidades.map((e) => <li>{e}</li>)}</ul>}
+  </div>
+  <div class="up-eq-text">
+    <p class="up-small">{d.biografia}</p>
+    <span class="up-eq-more">Ver su perfil<Icon name="arrow-right" class="up-icon" /></span>
+  </div>
+</a>
