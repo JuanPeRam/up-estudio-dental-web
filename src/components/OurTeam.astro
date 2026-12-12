@@ -1,15 +1,39 @@
 ---
-// Cuadro del equipo con tarjetas profesionales. Los datos se editan en /keystatic (colección «Equipo»).
-import TeamCard from "@/components/Cards/TeamCard.astro";
-import PreloadImage from "@/components/UI/PreloadImage.astro";
+// El equipo, persona a persona, en dos grupos: quienes atienden en el gabinete y la dirección.
+// Los datos y el grupo de cada persona se editan en /keystatic (colección «Equipo»).
+import TeamRow from "@/components/Cards/TeamRow.astro";
 import { getEquipo } from "@/lib/contenido";
-import { retratoTarjeta } from "@/constants/imagenes";
 
 const team = await getEquipo();
+const clinica = team.filter((m) => m.data.area === "clinica");
+const gestion = team.filter((m) => m.data.area === "gestion");
 ---
 
-{/* Desde dos columnas (40em) el primer retrato es el LCP de la página; en móvil lo es el texto. */}
-{team[0] && <PreloadImage src={team[0].data.retrato} {...retratoTarjeta} media="(min-width: 40em)" />}
-<ul class="up-dcards">
-  {team.map((m) => <li><TeamCard member={m} headingLevel="h2" bio transition /></li>)}
-</ul>
+<div class="flex flex-col gap-16">
+  {
+    clinica.length > 0 && (
+      <div class="flex flex-col gap-12">
+        <header class="up-sh">
+          <h2 class="up-h2">Quien te atiende en el gabinete</h2>
+          <p class="up-lead">Cada especialista se ocupa de lo suyo, y todos pasan consulta en la misma clínica.</p>
+        </header>
+        <ul class="up-eq-list">
+          {clinica.map((m, i) => <li><TeamRow member={m} eager={i < 2} /></li>)}
+        </ul>
+      </div>
+    )
+  }
+  {
+    gestion.length > 0 && (
+      <div class="up-eq-group">
+        <header class="up-sh">
+          <h2 class="up-h2">Y al frente de la clínica</h2>
+          <p class="up-lead">Quien se ocupa de que todo funcione para que el equipo pueda dedicarse a ti.</p>
+        </header>
+        <ul class="up-eq-list">
+          {gestion.map((m) => <li><TeamRow member={m} /></li>)}
+        </ul>
+      </div>
+    )
+  }
+</div>

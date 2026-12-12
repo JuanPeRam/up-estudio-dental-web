@@ -239,6 +239,15 @@ export default config({
           slug: { label: "Dirección de su ficha", description: "Aparece en el enlace: /equipo/… No la cambies si ya está publicada." },
         }),
         orden,
+        area: fields.select({
+          label: "Dónde aparece en la página del equipo",
+          description: "«En el gabinete» para quienes atienden a pacientes; «Dirección» para quien gestiona la clínica.",
+          options: [
+            { label: "En el gabinete (dentistas y especialistas)", value: "clinica" },
+            { label: "Dirección y gestión", value: "gestion" },
+          ],
+          defaultValue: "clinica",
+        }),
         especialidades: fields.array(fields.text({ label: "Especialidad" }), {
           label: "Especialidades",
           description: "Hasta tres. Ejemplo: Ortodoncia, Odontopediatría",

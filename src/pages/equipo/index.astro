@@ -1,10 +1,29 @@
 ---
 export const prerender = true;
 
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
 import Layout from "@/layouts/Layout.astro";
-import PageHeader from "@/components/UI/PageHeader.astro";
+import Button from "@/components/UI/Button.astro";
 import OurTeam from "@/components/OurTeam.astro";
 import CTABand from "@/components/UI/CTABand.astro";
+import { getQuienAtiende } from "@/lib/contenido";
+import { memberPath } from "@/constants/pages";
+import { whatsappLink } from "@/constants/personal";
+import grupo from "@/img/up/equipo-cinco.webp";
+import peluche from "@/img/up/peluche-diente.webp";
+import abrazo from "@/img/up/equipo-abrazo.webp";
+import recepcion from "@/img/up/recepcion-equipo.webp";
+
+const quienAtiende = await getQuienAtiende();
+
+// Lo que la web ya cuenta del trato de la clínica, reunido aquí. Nada que no esté en otra página.
+const trato = [
+  { titulo: "Te llamamos por tu nombre", texto: "Somos una clínica de barrio: te recibe la misma gente en cada visita y se acuerda de ti y de los tuyos." },
+  { titulo: "Te lo explicamos antes de empezar", texto: "Qué vamos a hacer, cuántas visitas son y qué incluye. El presupuesto va por escrito, sin sorpresas." },
+  { titulo: "Con los peques, a su ritmo", texto: "Si algo les da miedo se lo contamos paso a paso y, si hace falta, repartimos el tratamiento en visitas más cortas." },
+  { titulo: "Los casos se comentan entre todos", texto: "Los especialistas trabajan en la misma clínica y comparten los casos que lo necesitan." },
+];
 ---
 
 <Layout
@@ -12,14 +31,100 @@ import CTABand from "@/components/UI/CTABand.astro";
   description="Conoce al equipo de Up Estudio Dental y Estética: ortodoncia, odontopediatría, cirugía e implantología, periodoncia e higiene dental en Móstoles."
   breadcrumbs={[{ name: "Equipo", path: "/equipo" }]}
 >
-  <PageHeader
-    title="Las personas que cuidan de tu sonrisa"
-    lead="Especialistas en odontología, cirugía e implantología, ortodoncia y periodoncia que trabajan juntos en la misma clínica y comparten los casos que lo necesitan."
-  />
-  <section class="up-section up-band-sand pt-12">
+  {/* Cabecera: la banda turquesa presenta al equipo y la foto de grupo asoma sobre el papel. */}
+  <section class="up-eq-hero">
+    <div class="up-wrap flex flex-col gap-12">
+      <div class="up-ph-in">
+        <h1 class="up-h1">Las personas que cuidan de tu sonrisa</h1>
+        <div class="flex flex-col gap-6">
+          <p class="up-lead">
+            Un equipo pequeño, de los que se saben tu nombre y el de tus hijos. Cada especialista se ocupa de lo suyo y todos trabajan juntos en la misma clínica de Móstoles.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <Button href={whatsappLink("Hola, me gustaría pedir la primera revisión gratuita.")} icon="whatsapp" external aria-label="Pedir revisión gratuita por WhatsApp (se abre en otra pestaña)">Pedir revisión gratuita</Button>
+            <Button href="#quien-te-atiende" variant="secondary">¿Quién me atiende?</Button>
+          </div>
+        </div>
+      </div>
+      <div class="up-eq-hero-photo">
+        <Image
+          src={grupo}
+          alt="Cinco personas del equipo de Up, de uniforme negro, sonríen y señalan el logotipo de la clínica en su pecho"
+          widths={[640, 960, 1280, 1800, 2400]}
+          sizes="(min-width: 79em) 1200px, 100vw"
+          quality={80}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="up-section">
     <div class="up-wrap">
       <OurTeam />
     </div>
   </section>
-  <CTABand title="Pide cita con nuestro equipo" description="Dinos qué necesitas y te asignamos al especialista adecuado desde la primera revisión gratuita." />
+
+  <section class="up-section up-band-sand">
+    <div class="up-wrap grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+      <div class="up-collage">
+        <div><Image src={peluche} alt="Una compañera del equipo abraza el peluche con forma de diente de la clínica" widths={[600, 900, 1333]} sizes="(min-width: 1024px) 320px, 55vw" quality={80} /></div>
+        <div><Image src={abrazo} alt="Dos compañeras del equipo se abrazan sonriendo" widths={[400, 700, 1000]} sizes="(min-width: 1024px) 260px, 45vw" quality={80} /></div>
+        <div><Image src={recepcion} alt="Dos compañeras revisan una cita en el mostrador de recepción" widths={[400, 700, 1000]} sizes="(min-width: 1024px) 260px, 45vw" quality={80} class="up-eq-top" /></div>
+      </div>
+      <div class="flex flex-col gap-8">
+        <div class="up-sh">
+          <h2 class="up-h2">Venir al dentista, pero entre gente conocida</h2>
+          <p class="up-lead">Además de los doctores, en Up te recibe y te acompaña el equipo de recepción y de gabinete: quien te da la cita, quien te abre la puerta y quien está a tu lado en el sillón.</p>
+        </div>
+        <dl class="up-eq-trato">
+          {trato.map((t) => (
+            <div>
+              <dt class="up-h4">{t.titulo}</dt>
+              <dd class="up-small">{t.texto}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  {
+    quienAtiende.length > 0 && (
+      <section class="up-section" id="quien-te-atiende">
+        <div class="up-wrap flex flex-col gap-12">
+          <header class="up-sh up-sh-split">
+            <h2 class="up-h2">Cada tratamiento, con su especialista</h2>
+            <p class="up-lead">Si ya sabes qué necesitas, aquí tienes a quién vas a ver. Si no lo sabes, en la primera revisión gratuita te lo decimos.</p>
+          </header>
+          <ul class="up-eq-map">
+            {quienAtiende.map((t) => (
+              <li>
+                <a class="up-eq-map-tx" href={t.href}>
+                  {t.titulo}
+                  <Icon name="arrow-right" class="up-icon" />
+                </a>
+                <ul class="up-eq-map-people">
+                  {t.profesionales.map((p) => (
+                    <li>
+                      <a href={memberPath(p.id)}>
+                        <span class="up-avatar"><Image src={p.retrato} alt="" width={96} height={96} quality={80} class="up-eq-top" /></span>
+                        <span class="flex flex-col">
+                          <b>{p.nombre}</b>
+                          {p.nota && <span>{p.nota}</span>}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <CTABand title="Ven a conocernos en persona" description="La primera revisión gratuita incluye exploración, radiografías y presupuesto por escrito, y te asignamos al especialista adecuado." />
 </Layout>

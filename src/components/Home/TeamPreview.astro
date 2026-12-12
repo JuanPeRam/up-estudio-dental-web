@@ -1,10 +1,12 @@
 ---
+// El equipo en la portada: una foto de grupo y, al lado, cada persona en una fila que lleva a su ficha.
+// Qué personas salen se decide en /keystatic (casilla «Mostrar en la portada»).
 import { Image } from "astro:assets";
 import SectionHeader from "@/components/UI/SectionHeader.astro";
 import Button from "@/components/UI/Button.astro";
 import { getEquipo } from "@/lib/contenido";
-import TeamCard from "@/components/Cards/TeamCard.astro";
-import grupo from "@/img/up/equipo-grupo.webp";
+import TeamRow from "@/components/Cards/TeamRow.astro";
+import grupo from "@/img/up/equipo-directora.webp";
 
 const people = (await getEquipo()).filter((m) => m.data.enPortada).slice(0, 5);
 ---
@@ -18,11 +20,13 @@ const people = (await getEquipo()).filter((m) => m.data.enPortada).slice(0, 5);
     >
       <div><Button href="/equipo" variant="ghost" iconAfter="arrow-right">Conoce a todo el equipo</Button></div>
     </SectionHeader>
-    <ul class="up-dcards is-5">
-      {people.map((m) => <li><TeamCard member={m} transition sizes="(min-width: 1100px) 230px, (min-width: 768px) 30vw, 90vw" /></li>)}
-    </ul>
-    <div class="overflow-hidden rounded-lg">
-      <Image src={grupo} alt="El equipo de Up Estudio Dental en la clínica" widths={[800, 1400, 2000]} sizes="(min-width: 1264px) 1200px, 100vw" quality={80} class="aspect-[21/9] w-full object-cover" />
+    <div class="up-eq-home">
+      <div class="up-frame up-eq-home-photo">
+        <Image src={grupo} alt="Cuatro personas del equipo de Up posan sonrientes en un gabinete de la clínica" widths={[480, 800, 1200, 1600]} sizes="(min-width: 62.5em) 520px, 100vw" quality={80} />
+      </div>
+      <ul class="up-eq-rows">
+        {people.map((m) => <li><TeamRow member={m} compact /></li>)}
+      </ul>
     </div>
   </div>
 </section>

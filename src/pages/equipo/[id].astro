@@ -8,22 +8,37 @@ import TeamCard from "@/components/Cards/TeamCard.astro";
 import CTABand from "@/components/UI/CTABand.astro";
 import Checklist from "@/components/UI/Checklist.astro";
 import type { CollectionEntry } from "astro:content";
-import { getEquipo } from "@/lib/contenido";
+import { Icon } from "astro-icon/components";
+import { getEquipo, getQuienAtiende } from "@/lib/contenido";
 import { memberPath, portraitTransition } from "@/constants/pages";
 import { whatsappLink } from "@/constants/personal";
 
 export async function getStaticPaths() {
-  const team = await getEquipo();
-  return team.map((entry) => ({ params: { id: entry.id }, props: { entry, others: team.filter((m) => m.id !== entry.id).slice(0, 3) } }));
+  const [team, quienAtiende] = await Promise.all([getEquipo(), getQuienAtiende()]);
+  return team.map((entry) => ({
+    params: { id: entry.id },
+    props: {
+      entry,
+      others: team.filter((m) => m.id !== entry.id).slice(0, 3),
+      // Los tratamientos en los que esta persona figura como «Quién lo atiende», con la línea escrita para ella.
+      tratamientos: quienAtiende.flatMap((t) => {
+        const yo = t.profesionales.find((p) => p.id === entry.id);
+        return yo ? [{ titulo: t.titulo, href: t.href, texto: yo.nota || t.resumen }] : [];
+      }),
+    },
+  }));
 }
 
 interface Props {
   entry: CollectionEntry<"equipo">;
   others: CollectionEntry<"equipo">[];
+  tratamientos: { titulo: string; href: string; texto: string }[];
 }
-const { entry, others } = Astro.props;
+const { entry, others, tratamientos } = Astro.props;
 const member = { id: entry.id, ...entry.data };
 const roles = member.especialidades.join(", ");
+// A la dirección no se le pide cita: el botón pide cita en la clínica, sin nombre.
+const mensajeCita = member.area === "gestion" ? "Hola, me gustaría pedir cita." : `Hola, me gustaría pedir cita con ${member.nombre}.`;
 const description = `${member.nombre}${roles ? `, ${roles}` : ""}, en Up Estudio Dental y Estética (Móstoles). Formación, experiencia y cómo pedir cita.`;
 const jsonLd = [
   {
@@ -58,27 +73,47 @@ const jsonLd = [
       <nav class="up-crumbs" aria-label="Migas de pan">
         <a href="/equipo">Equipo</a><span aria-hidden="true">/</span><span aria-current="page">{member.nombre}</span>
       </nav>
-      <div class="grid items-start gap-10 md:grid-cols-[minmax(0,380px)_1fr] lg:gap-16">
-        <div class="up-cutout-photo w-full max-w-[320px] md:max-w-none" style={portraitTransition(member.id)}>
+      <div class="up-eq-ficha">
+        <div class="up-cutout-photo" style={portraitTransition(member.id)}>
           <Image src={member.retrato} alt={member.retratoAlt} widths={[400, 800, 1100]} sizes="(min-width: 768px) 380px, 320px" loading="eager" />
         </div>
-        <div class="flex flex-col gap-6 md:pt-4">
-          <h1 class="up-h1">{member.nombre}</h1>
-          {member.especialidades.length > 0 && <div class="up-team-roles">{member.especialidades.map((r) => <span class="up-badge">{r}</span>)}</div>}
-          <p class="up-lead">{member.biografia}</p>
+        <div class="up-eq-ficha-body">
+          <div class="flex flex-col gap-6">
+            <h1 class="up-h1">{member.nombre}</h1>
+            {member.especialidades.length > 0 && <div class="up-team-roles">{member.especialidades.map((r) => <span class="up-badge">{r}</span>)}</div>}
+            <p class="up-lead">{member.biografia}</p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <Button href={whatsappLink(mensajeCita)} icon="whatsapp" external aria-label="Pedir cita por WhatsApp (se abre en otra pestaña)">Pedir cita</Button>
+              <Button href="/equipo" variant="secondary" icon="arrow-left">Volver al equipo</Button>
+            </div>
+          </div>
+          {
+            tratamientos.length > 0 && (
+              <div class="up-eq-block">
+                <h2 class="up-h3">En qué te puede ayudar</h2>
+                <ul class="up-eq-txs">
+                  {tratamientos.map((t) => (
+                    <li>
+                      <a href={t.href}>
+                        <b>{t.titulo}</b>
+                        <span>{t.texto}</span>
+                        <Icon name="arrow-right" class="up-icon" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
           {
             (member.formacion.length > 0 || member.colegiado) && (
-              <div class="flex flex-col gap-3">
-                <h2 class="up-h4">Formación</h2>
+              <div class="up-eq-block">
+                <h2 class="up-h3">Formación</h2>
                 {member.formacion.length > 0 && <Checklist items={member.formacion} />}
                 {member.colegiado && <p class="up-small m-0">Nº de colegiado: {member.colegiado}</p>}
               </div>
             )
           }
-          <div class="flex flex-wrap gap-3 pt-2">
-            <Button href={whatsappLink(`Hola, me gustaría pedir cita con ${member.nombre}.`)} icon="whatsapp" external aria-label="Pedir cita por WhatsApp (se abre en otra pestaña)">Pedir cita</Button>
-            <Button href="/equipo" variant="secondary" icon="arrow-left">Volver al equipo</Button>
-          </div>
         </div>
       </div>
     </div>

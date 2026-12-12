@@ -52,6 +52,8 @@ const equipo = defineCollection({
     z.object({
       nombre: z.string(),
       orden: z.number().default(10),
+      // Dónde se presenta en /equipo: con quienes atienden en el gabinete o con la dirección.
+      area: z.enum(["clinica", "gestion"]).default("clinica"),
       especialidades: lista(z.string()),
       biografia: z.string(),
       colegiado: texto,
