@@ -9,7 +9,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro check && astro build",
-    "vercel-build": "astro check && astro build && node scripts/fix-vercel-runtime.mjs",
+    "vercel-build": "astro check && astro build && node scripts/fix-vercel-runtime.mjs && node scripts/fix-vercel-csp-routes.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -33,6 +33,9 @@
     "typescript": "^5.9.3"
   },
   "overrides": {
-    "path-to-regexp@6": "6.3.0"
+    "path-to-regexp@6": "6.3.0",
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.1.6"
+    }
   }
 }
