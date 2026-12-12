@@ -1,0 +1,124 @@
+---
+/**
+ * Capítulo grande de un tratamiento destacado (/tratamientos y portada).
+ * Foto y texto alternos; en la página añade fotos extra y una fila con pasos, pregunta y profesional.
+ * Todo sale de la ficha del tratamiento en Keystatic (src/content/servicios).
+ */
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import Button from "@/components/UI/Button.astro";
+import { whatsappLink } from "@/constants/personal";
+import type { Capitulo } from "@/lib/contenido";
+
+interface Props {
+  c: Capitulo;
+  /** Foto a la derecha en lugar de a la izquierda */
+  reverse?: boolean;
+  /** Banda arena a todo el ancho */
+  sand?: boolean;
+  /** "page": capítulo completo; "home": versión breve de la portada */
+  variant?: "page" | "home";
+}
+
+const { c, reverse = false, sand = false, variant = "page" } = Astro.props;
+const d = c.data;
+const full = variant === "page";
+const datos = d.datos.slice(0, full ? 3 : 2);
+const pasos = d.pasos?.items.slice(0, 3) ?? [];
+const mensaje = `Hola, me gustaría pedir cita para ${d.cierre.mensajeWhatsapp || d.titulo.toLowerCase()}.`;
+const fotos = full ? d.galeria.slice(0, 2) : [];
+// En la portada el capítulo va dentro de una sección con su propio h2.
+const Title = full ? "h2" : "h3";
+---
+
+<article class:list={["up-cap", reverse && "is-rev", sand && "is-sand", !full && "is-home"]} id={c.id}>
+  <div class="up-cap-top">
+    <div class:list={["up-cap-fotos", fotos.length === 2 && "has-subs"]}>
+      <div class="up-frame up-cap-main">
+        <Image src={d.imagen} alt={d.imagenAlt} widths={[480, 800, 1200, 1600]} sizes="(min-width: 56.25em) 560px, 92vw" quality={80} />
+      </div>
+      {fotos.map((f) => (
+        <div class="up-frame up-cap-sub">
+          <Image src={f.imagen} alt={f.imagenAlt} widths={[320, 560, 800]} sizes="(min-width: 56.25em) 280px, 45vw" quality={78} />
+        </div>
+      ))}
+    </div>
+    <div class="up-cap-text">
+      <Title class="up-cap-title">{d.titulo}</Title>
+      <p class="up-cap-solves">{d.resuelve || d.resumen}</p>
+      {full && d.paraQuien && <p class="up-cap-who"><b>Para quién.</b> {d.paraQuien}</p>}
+      <ul class="up-chips">
+        {datos.map((x) => (
+          <li class="up-chip">
+            <span class="up-chip-ic"><Icon name={x.icono === "calendar" ? "calendar" : x.icono} /></span>
+            <span><small>{x.etiqueta}</small><b>{x.valor}</b></span>
+          </li>
+        ))}
+        {d.tecnologia?.valor && (
+          <li class="up-chip is-tech">
+            <span class="up-chip-ic"><Icon name={d.tecnologia.icono} /></span>
+            <span><small>{d.tecnologia.etiqueta}</small><b>{d.tecnologia.valor}</b></span>
+          </li>
+        )}
+      </ul>
+      {full ? (
+        <div class="up-cap-btns">
+          <Button href={whatsappLink(mensaje)} icon="whatsapp" external aria-label={`Pedir revisión gratuita para ${d.titulo} por WhatsApp (se abre en otra pestaña)`}>Pedir revisión gratuita</Button>
+          <Button href={c.href} variant="secondary" iconAfter="arrow-right" aria-label={`Ver tratamiento: ${d.titulo}`}>Ver tratamiento</Button>
+        </div>
+      ) : (
+        <div class="up-cap-foot">
+          {c.profesionales.length > 0 && (
+            <ul class="up-pros is-inline">
+              {c.profesionales.map((p) => (
+                <li class="up-pro">
+                  <span class="up-pro-av"><Image src={p.retrato} alt="" widths={[96, 144]} sizes="48px" quality={75} /></span>
+                  <span><b>{p.nombre}</b>{p.nota && <span>{p.nota}</span>}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <Button href={c.href} variant="secondary" iconAfter="arrow-right" aria-label={`Ver tratamiento: ${d.titulo}`}>Ver tratamiento</Button>
+        </div>
+      )}
+    </div>
+  </div>
+
+  {full && (pasos.length > 0 || c.destacada || c.profesionales.length > 0) && (
+    <div class="up-cap-bottom">
+      {pasos.length > 0 && (
+        <div>
+          <h3 class="up-cap-h3">{d.pasos?.titulo || "Cómo es, paso a paso"}</h3>
+          <ol class="up-cap-steps">
+            {pasos.map((p, i) => (
+              <li><span class="up-cap-n" aria-hidden="true">{i + 1}</span><span><b>{p.titulo}</b><span>{p.texto}</span></span></li>
+            ))}
+          </ol>
+        </div>
+      )}
+      {c.destacada && (
+        <div class="up-cap-faq">
+          <h3 class="up-cap-h3">Lo que más nos preguntan</h3>
+          <p class="up-cap-q">{c.destacada.pregunta}</p>
+          <p>{c.destacada.respuesta}</p>
+          {c.destacada.mas && <a class="up-link up-cap-more" href={`${c.href}#preguntas`} aria-label={`Más preguntas sobre ${d.titulo}`}>Más preguntas <Icon name="arrow-right" class="up-icon" /></a>}
+        </div>
+      )}
+      {c.profesionales.length > 0 && (
+        <div>
+          <h3 class="up-cap-h3">Quién te atiende</h3>
+          <ul class="up-pros">
+            {c.profesionales.map((p) => (
+              <li>
+                <a class="up-pro" href={`/equipo/${p.id}`}>
+                  <span class="up-pro-av is-lg"><Image src={p.retrato} alt="" widths={[128, 192]} sizes="64px" quality={75} /></span>
+                  <span><b>{p.nombre}</b>{p.nota && <span>{p.nota}</span>}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  )}
+</article>

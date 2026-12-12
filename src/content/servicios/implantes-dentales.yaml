@@ -1,5 +1,5 @@
 titulo: Implantes dentales
-orden: 4
+orden: 6
 resumen: Sustituimos los dientes que faltan con implantes y prótesis fijas.
 descripcionSeo: 'Implantes dentales en Móstoles: estudio con radiografía, cirugía con un implantólogo con más de 30 años de experiencia y prótesis a medida. Primera revisión gratuita.'
 imagen: ../../assets/cms/servicios/implantes-dentales/imagen.webp
@@ -51,3 +51,21 @@ cierre:
   titulo: Valoramos tu caso en la primera revisión gratuita
   texto: Ven a la primera revisión gratuita y te diremos si los implantes son la mejor opción para ti, con el presupuesto por escrito.
   mensajeWhatsapp: la primera revisión gratuita (implantes)
+destacado: true
+grupo: cuidado
+resuelve: "Sustituimos los dientes que faltan con implantes y prótesis fijas, planificando la cirugía y el diente final desde el principio."
+paraQuien: "Si te falta uno o varios dientes. En el estudio valoramos tu hueso y te decimos si el implante es la mejor opción o si hay alternativas."
+tecnologia:
+  icono: scan-search
+  etiqueta: "Tecnología"
+  valor: "Radiografía digital"
+galeria:
+- imagen: ../../assets/cms/servicios/implantes-dentales/gabinete-madera.webp
+  imagenAlt: "Gabinete de Up con mobiliario de madera clara"
+- imagen: ../../assets/cms/servicios/implantes-dentales/tratamiento-gabinete.webp
+  imagenAlt: "Dos profesionales de Up atienden a un paciente en el gabinete"
+profesionales:
+- persona: rafael
+  nota: "Cirujano bucal e implantólogo, más de 30 años"
+- persona: isabel
+  nota: "Máster en Implantoprótesis dental"

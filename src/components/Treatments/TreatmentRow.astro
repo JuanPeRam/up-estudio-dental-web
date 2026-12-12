@@ -1,0 +1,50 @@
+---
+/**
+ * Capítulo compacto de un tratamiento (/tratamientos): foto, qué resuelve, datos clave y, al lado,
+ * la pregunta destacada y quién lo atiende. Sale de la ficha del tratamiento en Keystatic.
+ */
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import type { Capitulo } from "@/lib/contenido";
+
+interface Props {
+  c: Capitulo;
+}
+
+const { c } = Astro.props;
+const d = c.data;
+// Los datos de precio «tras la revisión» se repiten en todos: en la fila compacta solo los que informan.
+const datos = d.datos.filter((x) => !/tras (la revisión|el estudio)/i.test(x.valor)).slice(0, 3);
+---
+
+<article class="up-row" id={c.id}>
+  <a class="up-frame up-row-ph" href={c.href} tabindex="-1" aria-hidden="true">
+    <Image src={d.imagen} alt="" widths={[240, 400, 600]} sizes="(min-width: 56.25em) 200px, 112px" quality={78} />
+  </a>
+  <div class="up-row-main">
+    <h3 class="up-row-title"><a href={c.href}>{d.titulo}</a></h3>
+    <p class="up-row-solves">{d.resuelve || d.resumen}</p>
+    {datos.length > 0 && (
+      <ul class="up-row-data">
+        {datos.map((x) => <li><Icon name={x.icono} class="up-icon" /><span><span class="up-row-data-l">{x.etiqueta}:</span> {x.valor}</span></li>)}
+      </ul>
+    )}
+    <a class="up-link up-row-more" href={c.href} aria-label={`Ver tratamiento: ${d.titulo}`}>Ver tratamiento <Icon name="arrow-right" class="up-icon" /></a>
+  </div>
+  {(c.destacada || c.profesionales.length > 0) && (
+    <div class="up-row-side">
+      {c.destacada && (
+        <>
+          <p class="up-row-q">{c.destacada.pregunta}</p>
+          <p>{c.destacada.respuesta}</p>
+        </>
+      )}
+      {c.profesionales.map((p) => (
+        <a class="up-row-pro" href={`/equipo/${p.id}`}>
+          <span class="up-pro-av is-sm"><Image src={p.retrato} alt="" widths={[72, 108]} sizes="36px" quality={75} /></span>
+          <span>{p.nombre}{p.nota && `, ${p.nota.charAt(0).toLowerCase()}${p.nota.slice(1)}`}</span>
+        </a>
+      ))}
+    </div>
+  )}
+</article>

@@ -53,3 +53,9 @@ cierre:
   titulo: Revisa tus encías
   texto: En la primera revisión gratuita comprobamos el estado de tus encías y te decimos si necesitas tratamiento.
   mensajeWhatsapp: una revisión de encías
+destacado: false
+grupo: molestia
+resuelve: "Tratamos las encías que sangran, se inflaman o se retraen, antes de que la periodontitis haga que los dientes se muevan."
+profesionales:
+- persona: nilyam
+  nota: "Periodoncista"

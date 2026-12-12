@@ -1,32 +1,147 @@
 ---
 export const prerender = true;
 
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
 import Layout from "@/layouts/Layout.astro";
-import PageHeader from "@/components/UI/PageHeader.astro";
-import ServiceCard from "@/components/Cards/ServiceCard.astro";
-import CTABand from "@/components/UI/CTABand.astro";
-import { getServicios } from "@/lib/contenido";
+import Button from "@/components/UI/Button.astro";
+import TreatmentChapter from "@/components/Treatments/TreatmentChapter.astro";
+import TreatmentRow from "@/components/Treatments/TreatmentRow.astro";
+import { getCapitulos } from "@/lib/contenido";
+import { queTePasa, gruposTratamiento } from "@/constants/queTePasa";
+import { contact, emergencies, emergencyPhone, whatsappLink } from "@/constants/personal";
+import recepcion from "@/img/up/recepcion-amplia.webp";
+import equipo from "@/img/up/equipo-cinco.webp";
 
-const services = await getServicios();
+const capitulos = await getCapitulos();
+const destacados = capitulos.filter((c) => c.data.destacado);
+const grupos = (["cuidado", "molestia"] as const)
+  .map((g) => ({ id: g, ...gruposTratamiento[g], items: capitulos.filter((c) => !c.data.destacado && c.data.grupo === g) }))
+  .filter((g) => g.items.length > 0);
+const porId = new Map(capitulos.map((c) => [c.id, c]));
+const accesos = queTePasa.filter((a) => porId.has(a.id));
 ---
 
 <Layout
-    title="Tratamientos dentales en Móstoles"
-    description="Tratamientos dentales en Móstoles: primera revisión gratuita, limpieza, blanqueamiento, implantes, ortodoncia e Invisalign, odontopediatría, endodoncia y periodoncia."
-    breadcrumbs={[{ name: "Tratamientos", path: "/tratamientos" }]}
+  title="Tratamientos dentales en Móstoles"
+  description="Tratamientos dentales en Móstoles: primera revisión gratuita, limpieza, blanqueamiento, implantes, ortodoncia e Invisalign, odontopediatría, endodoncia y periodoncia."
+  breadcrumbs={[{ name: "Tratamientos", path: "/tratamientos" }]}
 >
-    <PageHeader
-        title="Tratamientos para toda la familia"
-        lead="Elige un tratamiento para ver en qué consiste, cuánto dura y cómo es el proceso. Si tienes dudas, ven a la primera revisión gratuita."
-    />
-
-    <section class="up-band-tint py-12" aria-label="Tratamientos">
-        <div class="up-wrap">
-            <div class="up-svc-grid" style={`--cols: ${Math.min(services.length, 3)}`}>
-                {services.map((s) => <ServiceCard service={s} headingLevel="h2" />)}
-            </div>
+  <section class="up-tx-intro" aria-labelledby="tx-title">
+    <div class="up-wrap">
+      <div class="up-tx-intro-grid">
+        <div class="flex flex-col gap-5">
+          <h1 class="up-h1" id="tx-title">Tratamientos para toda la familia, en Móstoles</h1>
+          <p class="up-lead">
+            De la primera visita de los peques a los implantes, con el mismo equipo de especialistas. Empezamos siempre por una revisión
+            gratuita, con radiografías y presupuesto por escrito.
+          </p>
         </div>
-    </section>
+        <div class="up-frame up-tx-intro-ph">
+          <Image src={recepcion} alt="Recepción de Up Estudio Dental, luminosa, con el logotipo en la pared" widths={[480, 800, 1200]} sizes="(min-width: 56.25em) 560px, 92vw" quality={80} loading="eager" />
+        </div>
+      </div>
 
-    <CTABand title="¿No sabes qué tratamiento necesitas?" description="Ven a la primera revisión gratuita: te exploramos, te explicamos qué vemos y te damos el presupuesto por escrito." />
+      {accesos.length > 0 && (
+        <nav class="up-tx-pasa" aria-labelledby="tx-pasa">
+          <h2 class="up-h3" id="tx-pasa">¿Qué te pasa?</h2>
+          <ul>
+            {accesos.map((a) => (
+              <li>
+                <a class:list={["up-tx-pasa-link", "urgente" in a && a.urgente && "is-urgent"]} href={`#${a.id}`}>
+                  <span><b>{a.texto}</b><small>{"nota" in a && a.nota ? a.nota : porId.get(a.id)?.data.titulo}</small></span>
+                  <span class="up-tx-pasa-go" aria-hidden="true"><Icon name="arrow-right" /></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </div>
+  </section>
+
+  <div class="up-wrap">
+    <div class="up-tx-body">
+      <nav class="up-tx-index" aria-label="Índice de tratamientos">
+        <p class="up-tx-index-t">Todos los tratamientos</p>
+        <ol>
+          {destacados.map((c) => <li><a href={`#${c.id}`}>{c.data.titulo}</a></li>)}
+          {grupos.map((g) => (
+            <>
+              <li class="up-tx-index-sep" aria-hidden="true"></li>
+              {g.items.map((c) => <li><a href={`#${c.id}`}>{c.data.titulo}</a></li>)}
+            </>
+          ))}
+        </ol>
+        <Button href={whatsappLink("Hola, me gustaría pedir la primera revisión gratuita.")} icon="whatsapp" size="sm" external class="up-tx-index-btn" aria-label="Pedir revisión gratuita por WhatsApp (se abre en otra pestaña)">Revisión gratuita</Button>
+      </nav>
+
+      <div class="up-tx-main">
+        {destacados.map((c, i) => <TreatmentChapter c={c} reverse={i % 2 === 1} sand={i % 2 === 1} />)}
+
+        {grupos.map((g) => (
+          <section class="up-tx-group" aria-labelledby={`grupo-${g.id}`}>
+            <h2 class="up-h2" id={`grupo-${g.id}`}>{g.titulo}</h2>
+            <p class="up-lead">
+              {g.id === "molestia" && emergencies && emergencyPhone ? (
+                <>Si te duele hoy, llámanos: atendemos urgencias las 24 horas en el <a class="up-link" href={emergencyPhone.href}>{emergencyPhone.display}</a>.</>
+              ) : (
+                g.lead
+              )}
+            </p>
+            <div class="up-tx-rows">{g.items.map((c) => <TreatmentRow c={c} />)}</div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <section class="up-tx-close" aria-labelledby="tx-close">
+    <div class="up-wrap">
+      <div class="up-tx-close-grid">
+        <div class="up-frame up-tx-close-ph">
+          <Image src={equipo} alt="Cinco profesionales del equipo de Up Estudio Dental, sonriendo en el pasillo de la clínica" widths={[480, 800, 1200]} sizes="(min-width: 56.25em) 560px, 92vw" quality={80} />
+        </div>
+        <div class="flex flex-col gap-5">
+          <h2 class="up-h2" id="tx-close">¿No sabes cuál es el tuyo? Empieza por la primera revisión gratuita</h2>
+          <p class="up-lead">Te explicamos qué necesitas y qué opciones tienes, sin prisas.</p>
+          <ul class="up-tx-checks">
+            <li><Icon name="check" class="up-icon" />Exploración y radiografías</li>
+            <li><Icon name="check" class="up-icon" />Diagnóstico claro</li>
+            <li><Icon name="check" class="up-icon" />Presupuesto por escrito, sin compromiso</li>
+          </ul>
+          <div class="flex flex-wrap gap-3">
+            <Button href={whatsappLink("Hola, me gustaría pedir la primera revisión gratuita.")} icon="whatsapp" external aria-label="Pedir revisión gratuita por WhatsApp (se abre en otra pestaña)">Pedir revisión gratuita</Button>
+            <Button href={contact.landline.href} variant="secondary" icon="phone">Llamar al {contact.landline.display}</Button>
+          </div>
+          <p class="up-small">{contact.hours.map((h) => `${h.days}, ${h.times.join(" y ")}`).join(". ")}.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 </Layout>
+
+<script>
+  // Índice: marca el tratamiento que se está leyendo. Sin JavaScript el índice funciona igual (anclas).
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".up-tx-index a[href^='#']")];
+  const byId = new Map(links.map((a) => [a.hash.slice(1), a]));
+  const mark = (id: string) => {
+    links.forEach((a) => a.removeAttribute("aria-current"));
+    const a = byId.get(id);
+    if (!a) return;
+    a.setAttribute("aria-current", "true");
+    // En el móvil el índice es una fila deslizable: lleva a la vista la píldora activa.
+    a.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" as ScrollBehavior });
+  };
+  const io = new IntersectionObserver(
+    (entries) => {
+      const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (visible) mark(visible.target.id);
+    },
+    { rootMargin: "-30% 0px -60% 0px" },
+  );
+  byId.forEach((_, id) => {
+    const el = document.getElementById(id);
+    if (el) io.observe(el);
+  });
+</script>

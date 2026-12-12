@@ -3,13 +3,18 @@ import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import Button from "@/components/UI/Button.astro";
 import GoogleRatingBadge from "./GoogleRatingBadge.astro";
-import peluche from "@/img/up/peluche-diente.webp";
+import heroFoto from "@/img/up/directora-gabinete.webp";
 import { emergencies, emergencyPhone, whatsappLink } from "@/constants/personal";
 ---
 
-<section class="up-band-aqua">
-  <div class="up-wrap up-hero2">
-    <div class="flex flex-col gap-6">
+<!--
+  Portada a sangre: la foto de Cristina en el gabinete ocupa el lado derecho y se funde con la banda
+  turquesa por la izquierda, donde va el texto (la pared blanca de la foto se tiñe de turquesa). En el
+  móvil la foto va arriba y se funde por abajo con la misma banda. El texto va primero en el código.
+-->
+<section class="up-hero3">
+  <div class="up-wrap up-hero3-inner">
+    <div class="up-hero3-copy">
       <h1 class="up-display">Clínica dental familiar en Móstoles</h1>
       <p class="up-lead">
         Desde 2022 atendemos a familias de Móstoles: odontología general, odontopediatría y ortodoncia para padres e hijos, con el mismo
@@ -32,11 +37,21 @@ import { emergencies, emergencyPhone, whatsappLink } from "@/constants/personal"
         <Button href="/tratamientos" variant="secondary">Ver tratamientos</Button>
       </div>
     </div>
-    <div class="up-hero2-media">
-      <div class="up-frame">
-        <Image src={peluche} alt="Miembro del equipo de Up Estudio Dental sonriendo con un peluche de diente" widths={[480, 760, 1040, 1300]} sizes="(min-width: 900px) 520px, 90vw" quality={80} loading="eager" fetchpriority="high" />
-      </div>
-      <GoogleRatingBadge server:defer />
-    </div>
+  </div>
+  <div class="up-hero3-media">
+    <Image
+      src={heroFoto}
+      alt="La Dra. Cristina Umérez sonríe apoyada en el sillón de uno de los gabinetes de la clínica"
+      widths={[640, 960, 1280, 1600, 2000, 2400]}
+      sizes="(min-width: 56.25em) 64vw, 100vw"
+      quality={80}
+      loading="eager"
+      fetchpriority="high"
+    />
+    <a class="up-hero3-sign" href="/equipo/cristina">
+      <b>Dra. Cristina Umérez</b>
+      <span>Más de 25 años cuidando sonrisas</span>
+    </a>
+    <GoogleRatingBadge server:defer />
   </div>
 </section>

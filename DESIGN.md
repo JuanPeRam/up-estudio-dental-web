@@ -180,7 +180,7 @@ La web es la entrada a una clínica a la que se llega andando. Las fotos reales 
 La tipografía mezcla una serif de revista (Playfair Display) con una sans redonda y amable (Figtree). Los titulares van en redonda, en un solo color de tinta: el peso de la serif basta, sin palabras resaltadas. Los controles son suaves y acogedores: botones en píldora, esquinas generosas, nada anguloso. La web solo tiene tema claro (`color-scheme: light`).
 
 **Key Characteristics:**
-- Un solo marco de foto: rectángulo con esquinas de 20 px, el mismo en la foto principal, los retratos, las especialidades y el collage.
+- Un solo marco de foto: rectángulo con esquinas de 20 px, el mismo en la foto principal, los retratos, los capítulos de tratamiento y el collage.
 - Turquesa Up abre y cierra la portada (cabecera y banda final de cita); arena y tinta nocturna marcan el ritmo entre medias, y el pie es la única banda oscura del final.
 - Titulares en redonda y en tinta, sin cursivas ni palabras de acento.
 - Botones en píldora; el principal, en tinta, no en turquesa.
@@ -252,7 +252,7 @@ Una paleta de agua y madera: turquesas pastel de la marca, un verde pino profund
 
 Contenedor de 1200 px con márgenes laterales de 16 px en móvil y 32 px desde 768 px (respetando las zonas seguras del móvil). Las secciones respiran: 64 px arriba y abajo en móvil y 96 px desde 900 px. El texto corrido no pasa de unos 74 caracteres por línea (`--measure: 34em`; se mide en em porque el `ch` de Figtree, el ancho del «0», es mayor que el de la letra media).
 
-Las rejillas crecen por pasos: una columna en móvil, dos desde 640 px y tres o cuatro desde 900–1000 px. La rejilla de especialidades es un mosaico de 4 columnas con filas de 260 px y una tarjeta grande de 2×2; la última tarjeta se ensancha para cerrar su fila. Las rejillas de personas centran la última fila incompleta. Cabecera fija de 76 px con desenfoque; en móvil (menos de 768 px) aparece una barra inferior fija con «Llamar» y «WhatsApp» al bajar.
+Las rejillas crecen por pasos: una columna en móvil, dos desde 640 px y tres o cuatro desde 900–1000 px. Los tratamientos se presentan como capítulos: los destacados a todo el ancho, con foto y texto alternos (en /tratamientos con fotos extra, pasos, pregunta y profesional); el resto, en filas compactas con su pregunta destacada. En /tratamientos, un índice fijo a la izquierda desde 1024 px (píldoras deslizables por debajo). Las rejillas de personas centran la última fila incompleta. Cabecera fija de 76 px con desenfoque; en móvil (menos de 768 px) aparece una barra inferior fija con «Llamar» y «WhatsApp» al bajar.
 
 **The Breathing Room Rule.** Ante la duda, más aire: una sección nunca encaja más de un mensaje principal, y entre bloques se usan los pasos de 48, 64 o 96 px, no valores intermedios.
 
@@ -269,7 +269,7 @@ Decisión de noviembre de 2026: el sistema gana relieve. Tarjetas y paneles (pan
 
 ## Shapes
 
-Formas suaves y acogedoras: nada de esquinas vivas. Tres radios (6 px en campos, 12 px en paneles y avisos, 20 px en tarjetas de foto) y la píldora para todo lo pulsable o etiquetable (botones, insignias, chips de datos). Toda foto va en el mismo **marco**: rectángulo con 20 px en las cuatro esquinas (`.up-frame`, `.up-cutout-photo`, `.up-spec`, collage, fotos de tratamiento y de la visita guiada), sobre Bruma turquesa como reserva (Turquesa Up en los retratos, Noche elevada en la banda oscura). Decisión de noviembre de 2026: se retira el arco de medio punto, que leía como una ventana; un único radio para las fotos da un aire más sobrio y profesional. Una foto solo se amplía al pasar el ratón si es un enlace o un botón. Los iconos van en círculo de Bruma turquesa.
+Formas suaves y acogedoras: nada de esquinas vivas. Tres radios (6 px en campos, 12 px en paneles y avisos, 20 px en tarjetas de foto) y la píldora para todo lo pulsable o etiquetable (botones, insignias, chips de datos). Toda foto va en el mismo **marco**: rectángulo con 20 px en las cuatro esquinas (`.up-frame`, `.up-cutout-photo`, collage, fotos de tratamiento y de la visita guiada), sobre Bruma turquesa como reserva (Turquesa Up en los retratos, Noche elevada en la banda oscura). Decisión de noviembre de 2026: se retira el arco de medio punto, que leía como una ventana; un único radio para las fotos da un aire más sobrio y profesional. Una foto solo se amplía al pasar el ratón si es un enlace o un botón. Los iconos van en círculo de Bruma turquesa.
 
 **The One Frame Rule.** Todas las fotos comparten el rectángulo de 20 px. Nada de arcos, círculos ni formas recortadas en fotos; el círculo queda para iconos y avatares.
 

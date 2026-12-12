@@ -2,7 +2,7 @@ import { config, collection, fields } from "@keystatic/core";
 import { iconosTarjeta, iconoTarjetaPorDefecto } from "./src/constants/iconosTarjeta";
 
 /**
- * Panel de administración (Keystatic) para que la clínica edite servicios, especialidades y equipo.
+ * Panel de administración (Keystatic) para que la clínica edite servicios (tratamientos) y equipo.
  *
  * - En producción usa Keystatic Cloud: los propietarios entran con su correo en /keystatic y cada
  *   cambio se guarda como un commit en GitHub; Vercel republica la web en uno o dos minutos.
@@ -42,7 +42,7 @@ export default config({
   ui: {
     brand: { name: "Up Estudio Dental" },
     navigation: {
-      Contenido: ["servicios", "especialidades", "equipo"],
+      Contenido: ["servicios", "equipo"],
     },
   },
   collections: {
@@ -81,6 +81,57 @@ export default config({
           multiline: true,
           validation: { isRequired: true },
         }),
+        destacado: fields.checkbox({
+          label: "Tratamiento destacado",
+          description: "Sale en grande en /tratamientos y en la portada. Recomendado: tres como mucho.",
+          defaultValue: false,
+        }),
+        grupo: fields.select({
+          label: "Grupo (si no es destacado)",
+          description: "En qué bloque aparece en /tratamientos.",
+          options: [
+            { label: "Para cuidar la boca todo el año", value: "cuidado" },
+            { label: "Cuando algo duele o molesta", value: "molestia" },
+          ],
+          defaultValue: "cuidado",
+        }),
+        resuelve: fields.text({
+          label: "Qué resuelve",
+          description: "Una frase, dicha como lo entiende el paciente. Ejemplo: «Cuando una caries profunda daña el nervio, salvamos el diente en lugar de extraerlo». Si lo dejas vacío se usa el resumen.",
+          multiline: true,
+        }),
+        paraQuien: fields.text({
+          label: "Para quién (solo destacados)",
+          description: "Una o dos frases. Ejemplo: «Para niños desde los 7 años y adultos a cualquier edad».",
+          multiline: true,
+        }),
+        tecnologia: fields.object(
+          {
+            icono: fields.select({
+              label: "Icono",
+              options: [
+                { label: "Escáner / diagnóstico", value: "scan-search" },
+                { label: "Sonrisa", value: "smile" },
+                { label: "Rayo (rapidez)", value: "zap" },
+              ],
+              defaultValue: "scan-search",
+            }),
+            etiqueta: fields.text({ label: "Etiqueta", description: "Ejemplo: Tecnología, En la clínica" }),
+            valor: fields.text({ label: "Valor", description: "Ejemplo: Escáner 3D iTero" }),
+          },
+          { label: "Tecnología o detalle destacado (opcional)", description: "Sale como dato oscuro junto a los datos clave. Vacío para ocultarlo." },
+        ),
+        galeria: fields.array(
+          fields.object({ imagen: imagen("servicios", "Foto"), imagenAlt: textoAlt }),
+          { label: "Fotos extra (solo destacados)", description: "Dos fotos que acompañan a la principal en /tratamientos.", itemLabel: (p) => p.fields.imagenAlt.value },
+        ),
+        profesionales: fields.array(
+          fields.object({
+            persona: fields.relationship({ label: "Persona", collection: "equipo", validation: { isRequired: true } }),
+            nota: fields.text({ label: "Una línea sobre su experiencia", description: "Ejemplo: Más de 25 años en ortodoncia" }),
+          }),
+          { label: "Quién lo atiende", description: "Profesionales del equipo que hacen este tratamiento.", itemLabel: (p) => p.fields.persona.value ?? "" },
+        ),
         datos: fields.array(
           fields.object({
             icono: fields.select({
@@ -173,32 +224,6 @@ export default config({
           },
           { label: "Banda final de cita" },
         ),
-      },
-    }),
-
-    especialidades: collection({
-      label: "Especialidades (rejilla de la portada)",
-      path: "src/content/especialidades/*",
-      format: { data: "yaml" },
-      slugField: "titulo",
-      columns: ["titulo", "orden"],
-      schema: {
-        titulo: fields.slug({ name: { label: "Nombre", validation: { isRequired: true } } }),
-        orden: fields.integer({
-          label: "Orden",
-          description: "Posición en la rejilla: la 1 sale en grande. Con 9 especialidades la rejilla queda completa.",
-          defaultValue: 10,
-          validation: { isRequired: true },
-        }),
-        linea: fields.text({ label: "Línea breve", description: "Un dato corto. Ejemplo: Escaneo digital iTero", validation: { isRequired: true, length: { max: 50 } } }),
-        imagen: imagen("especialidades", "Foto"),
-        imagenAlt: textoAlt,
-        enlace: fields.text({
-          label: "Enlace",
-          description: "A dónde lleva al pulsar. Ejemplos: /tratamientos/limpieza-bucal, /equipo/cristina o /contacto",
-          defaultValue: "/contacto",
-          validation: { isRequired: true },
-        }),
       },
     }),
 

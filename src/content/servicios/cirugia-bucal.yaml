@@ -51,3 +51,9 @@ cierre:
   titulo: Te explicamos tu caso sin compromiso
   texto: Pide cita y valoramos si necesitas cirugía, con el presupuesto por escrito.
   mensajeWhatsapp: una consulta de cirugía bucal
+destacado: false
+grupo: molestia
+resuelve: "Muelas del juicio que no salen bien y dientes que hay que extraer, con anestesia local y en la propia clínica."
+profesionales:
+- persona: rafael
+  nota: "Más de 30 años de experiencia"

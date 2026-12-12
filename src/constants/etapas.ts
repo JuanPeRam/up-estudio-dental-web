@@ -7,11 +7,11 @@
 import type { ImageMetadata } from "astro";
 // Fotos de Instagram, de las presentaciones de Canva y de la sesión profesional de la clínica,
 // distintas de las del resto de la portada para no repetir imágenes.
-import recepcion from "@/img/up/recepcion-logo.webp";
-import revisionSillon from "@/img/up/revision-sillon.webp";
+import recepcion from "@/img/up/recepcion-amplia.webp";
+import revisionSillon from "@/img/up/odontopediatria-sonrisa.webp";
 import alineadores from "@/img/up/alineadores-invisalign.webp";
-import tratamiento from "@/img/up/tratamiento-sonrisa.webp";
-import instrumental from "@/img/up/instrumental.webp";
+import tratamiento from "@/img/up/paciente-adulto.webp";
+import instrumental from "@/img/up/preparando-instrumental.webp";
 
 export type Etapa = {
   id: string;
@@ -41,9 +41,8 @@ export const etapas: Etapa[] = [
     puntos: ["Zona de juegos en la sala de espera", "Los padres pueden entrar al gabinete", "Revisión cada 6 meses"],
     servicios: ["odontopediatria", "revisiones-dentales"],
     imagen: recepcion,
-    imagenAlt: "Recepción de Up Estudio Dental, con el logotipo en la pared y una planta",
-    vertical: true,
-    foco: "50% 30%",
+    imagenAlt: "Recepción de Up Estudio Dental, con el logotipo luminoso en la pared y flores sobre el mostrador",
+    foco: "45% 50%",
     mensaje: "la primera visita de mi peque",
   },
   {
@@ -55,7 +54,7 @@ export const etapas: Etapa[] = [
     puntos: ["Primera revisión de ortodoncia hacia los 7 años", "Selladores y flúor en las muelas", "Dra. Cristina Umérez: más de 25 años con niños"],
     servicios: ["odontopediatria", "ortodoncia-invisalign"],
     imagen: revisionSillon,
-    imagenAlt: "Una dentista de Up revisa a una paciente en el sillón; al fondo, un peluche",
+    imagenAlt: "Una dentista y un niño sonriendo en el sillón del gabinete, con una mano en señal de victoria",
     mensaje: "una revisión de mi hijo o hija (dentición mixta)",
   },
   {
@@ -79,9 +78,9 @@ export const etapas: Etapa[] = [
     puntos: ["Radiografía digital en la propia clínica", "Blanqueamiento en consulta, supervisado", "Dra. Nilyam: periodoncia"],
     servicios: ["revisiones-dentales", "limpieza-bucal", "blanqueamiento-dental", "endodoncia", "periodoncia"],
     imagen: tratamiento,
-    imagenAlt: "Una higienista de la clínica atiende a un paciente en el gabinete",
+    imagenAlt: "Una profesional de Up atiende a un paciente adulto en el sillón del gabinete",
     vertical: true,
-    foco: "50% 45%",
+    foco: "50% 50%",
     mensaje: "una revisión para mí",
   },
   {
@@ -93,7 +92,9 @@ export const etapas: Etapa[] = [
     puntos: ["Estudio previo y presupuesto por escrito", "Muelas del juicio y extracciones complejas", "Prótesis sobre implantes"],
     servicios: ["implantes-dentales", "cirugia-bucal"],
     imagen: instrumental,
-    imagenAlt: "Instrumental rotatorio del gabinete, en primer plano",
+    imagenAlt: "Una dentista prepara el instrumental sobre el sillón del gabinete antes de empezar",
+    vertical: true,
+    foco: "50% 40%",
     mensaje: "la primera revisión gratuita (implantes)",
   },
 ];

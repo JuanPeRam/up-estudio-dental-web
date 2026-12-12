@@ -1,7 +1,7 @@
 /* ============================================================
    Movimiento — una entrada y respuestas
-   Un solo momento propio: la portada entra una vez al cargar (el texto sube en cascada y la foto se
-   desvela desde un rectángulo algo menor, con el mismo radio de 20 px que su marco). Nada aparece al
+   Un solo momento propio: la portada entra una vez al cargar (el texto sube en cascada y la foto a
+   sangre se posa desde algo más de cerca). Nada aparece al
    hacer scroll salvo la línea de los pasos del tratamiento, que es el recorrido del propio tratamiento.
    El resto explica un cambio de estado: hover, una capa que entra, un envío en curso.
    Se carga después de tailwind.css (ver Layout.astro). Tiempos y curva en tokens.css.
@@ -12,6 +12,7 @@
   40% { opacity: 1; }
   to { clip-path: inset(0 round var(--radius-lg)); scale: 1; opacity: 1; }
 }
+@keyframes up-settle { from { opacity: 0; scale: 1.06; } 35% { opacity: 1; } }
 @keyframes up-rise { from { opacity: 0; translate: 0 16px; } }
 @keyframes up-pop { from { opacity: 0; translate: 0 10px; scale: 0.94; } }
 @keyframes up-spin { to { rotate: 1turn; } }
@@ -20,11 +21,13 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* ---------- Portada: entra una vez, al cargar ---------- */
-  .up-hero2 > :first-child > * { animation: up-rise 700ms var(--ease-out) backwards; }
-  .up-hero2 > :first-child > :nth-child(2) { animation-delay: 70ms; }
-  .up-hero2 > :first-child > :nth-child(3) { animation-delay: 140ms; }
-  .up-hero2 > :first-child > :nth-child(4) { animation-delay: 210ms; }
-  .up-hero2-media .up-frame img { animation: up-unveil 1100ms var(--ease-out) 80ms backwards; }
+  .up-hero3-copy > * { animation: up-rise 700ms var(--ease-out) 120ms backwards; }
+  .up-hero3-copy > :nth-child(2) { animation-delay: 190ms; }
+  .up-hero3-copy > :nth-child(3) { animation-delay: 260ms; }
+  .up-hero3-copy > :nth-child(4) { animation-delay: 330ms; }
+  /* La foto a sangre se asienta: entra algo ampliada y se posa despacio. */
+  .up-hero3-media img { animation: up-settle 1600ms var(--ease-out) backwards; }
+  .up-hero3-sign { animation: up-pop var(--duration-slow) var(--ease-out) 700ms backwards; }
   /* La nota de Google llega después (server island): entra cuando la foto ya se ha desvelado. */
   .up-hero2-card { animation: up-pop var(--duration-slow) var(--ease-out) 600ms backwards; }
 

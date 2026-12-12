@@ -1,9 +1,9 @@
 titulo: Odontopediatría
-orden: 6
+orden: 5
 resumen: El dentista de los peques, con zona infantil y mucha paciencia.
 descripcionSeo: 'Dentista infantil en Móstoles: revisiones, selladores, empastes y control del crecimiento de la boca, con sala de espera infantil y trato cercano. Pide cita.'
-imagen: ../../assets/cms/servicios/odontopediatria/imagen.webp
-imagenAlt: Niño jugando en la zona infantil de la sala de espera, junto al tipi
+imagen: ../../assets/cms/servicios/odontopediatria/imagen-sonrisa.webp
+imagenAlt: Una dentista y un niño sonriendo en el sillón del gabinete infantil
 entradilla: La odontopediatría cuida la boca de bebés, niños y adolescentes. Las primeras visitas sirven para que se acostumbren al dentista sin miedo y para detectar a tiempo caries o problemas de mordida. Los atiende la Dra. Cristina Umérez, con más de 25 años de experiencia con los más pequeños.
 datos:
 - icono: euro
@@ -52,3 +52,19 @@ cierre:
   titulo: Pide su primera revisión gratuita
   texto: Sin prisas, para que conozca la clínica y al equipo.
   mensajeWhatsapp: una revisión para mi hijo o hija
+destacado: true
+grupo: cuidado
+resuelve: "El dentista de los peques: que se acostumbren a la consulta sin miedo y detectar a tiempo caries o problemas de mordida."
+paraQuien: "Bebés, niños y adolescentes. La primera visita, con el primer diente o antes del año; las primeras son cortas y sin prisas."
+tecnologia:
+  icono: smile
+  etiqueta: "En la clínica"
+  valor: "Zona infantil"
+galeria:
+- imagen: ../../assets/cms/servicios/odontopediatria/nino-sonriendo.webp
+  imagenAlt: "Un niño sonríe sentado en el sillón del gabinete"
+- imagen: ../../assets/cms/servicios/odontopediatria/zona-infantil-nino.webp
+  imagenAlt: "Niño jugando en la zona infantil de la sala de espera, junto al tipi"
+profesionales:
+- persona: cristina
+  nota: "Más de 25 años con los más pequeños"

@@ -1,0 +1,40 @@
+---
+/**
+ * Portada: los tratamientos destacados como capítulos breves y, debajo, el resto en píldoras.
+ * Se marcan como destacados en Keystatic (Servicios → «Tratamiento destacado»).
+ */
+import SectionHeader from "@/components/UI/SectionHeader.astro";
+import Button from "@/components/UI/Button.astro";
+import TreatmentChapter from "@/components/Treatments/TreatmentChapter.astro";
+import { getCapitulos } from "@/lib/contenido";
+import { whatsappLink } from "@/constants/personal";
+
+const capitulos = await getCapitulos();
+const destacados = capitulos.filter((c) => c.data.destacado);
+const resto = capitulos.filter((c) => !c.data.destacado);
+---
+
+<section class="up-section" id="tratamientos">
+  <div class="up-wrap flex flex-col gap-4">
+    <SectionHeader
+      align="split"
+      title="Todo tu tratamiento, en la misma clínica"
+      lead="De la revisión de los peques a los implantes o la ortodoncia invisible, con especialistas que trabajan juntos en cada caso."
+    />
+    <div>
+      {destacados.map((c, i) => <TreatmentChapter c={c} reverse={i % 2 === 1} variant="home" />)}
+    </div>
+    <div class="up-txh-more">
+      <div>
+        <h3 class="up-h3">Y también, para el día a día</h3>
+        <ul class="up-txh-pills">
+          {resto.map((c) => <li><a href={c.href}>{c.data.titulo}</a></li>)}
+        </ul>
+      </div>
+      <div class="up-txh-actions">
+        <Button href={whatsappLink("Hola, me gustaría pedir la primera revisión gratuita.")} icon="whatsapp" external aria-label="Pedir revisión gratuita por WhatsApp (se abre en otra pestaña)">Pedir revisión gratuita</Button>
+        <Button href="/tratamientos" variant="secondary" iconAfter="arrow-right">Ver los {capitulos.length} tratamientos</Button>
+      </div>
+    </div>
+  </div>
+</section>

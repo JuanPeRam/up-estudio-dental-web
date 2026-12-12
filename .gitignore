@@ -29,3 +29,8 @@ package-lock.json
 .claude/skills/impeccable/scripts/bin/
 .claude/settings.local.json
 .impeccable/config.local.json
+
+# Propuestas de diseño y archivos de trabajo
+propuestas/
+.claude/launch.json
+.playwright-cli/

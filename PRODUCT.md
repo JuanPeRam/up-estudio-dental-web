@@ -25,7 +25,7 @@ Una sola clínica de barrio donde toda la familia se trata con el mismo equipo d
 ## Operating Context
 
 - El paciente contacta por WhatsApp, teléfono o el formulario (que llega por correo a la clínica vía Resend); la cita se gestiona fuera de la web.
-- La clínica edita servicios, especialidades de la portada y equipo desde el panel Keystatic (`/keystatic`); el número de entradas cambia sin pasar por desarrollo.
+- La clínica edita los tratamientos (cuáles se destacan en la portada incluido) y el equipo desde el panel Keystatic (`/keystatic`); el número de entradas cambia sin pasar por desarrollo.
 - Las reseñas y la nota media de Google se leen en vivo de la ficha de Google Business; no se guardan en la web.
 - Datos de la clínica (NIF, dirección, teléfonos, horario, urgencias) centralizados en `src/constants/personal.ts`; de ahí salen la web, los textos legales y los datos estructurados.
 - Despliegue en Vercel; dominio `www.upestudiodental.es`. Migración desde una web anterior en Wix con redirecciones 301.
@@ -63,7 +63,7 @@ Una sola clínica de barrio donde toda la familia se trata con el mismo equipo d
 2. Todo camino lleva a WhatsApp: pedir cita debe estar siempre a un toque, sobre todo en el móvil.
 3. Transparencia sin cifras: explicar qué incluye cada tratamiento y cómo es, paso a paso; el precio se da tras el estudio, nunca como promesa en la página.
 4. Solo hechos verificables: reseñas reales, equipo real, fotos reales. Nada de testimonios, premios o datos inventados.
-5. La clínica edita su contenido: los diseños deben aguantar que cambie el número de tratamientos, especialidades o personas desde Keystatic.
+5. La clínica edita su contenido: los diseños deben aguantar que cambie el número de tratamientos o personas desde Keystatic.
 
 ## Accessibility & Inclusion
 

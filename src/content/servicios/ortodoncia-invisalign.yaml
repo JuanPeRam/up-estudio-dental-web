@@ -1,5 +1,5 @@
 titulo: Ortodoncia e Invisalign
-orden: 5
+orden: 4
 resumen: Brackets o alineadores transparentes, planificados con escáner 3D iTero.
 descripcionSeo: 'Ortodoncia e Invisalign en Móstoles para niños y adultos: brackets o alineadores transparentes, planificados con escáner iTero. Primera revisión gratuita.'
 imagen: ../../assets/cms/servicios/ortodoncia-invisalign/imagen.webp
@@ -55,3 +55,19 @@ cierre:
   titulo: Descubre si la ortodoncia es para ti
   texto: En la primera revisión gratuita te explicamos las opciones, con el presupuesto por escrito.
   mensajeWhatsapp: la primera revisión gratuita (ortodoncia)
+destacado: true
+grupo: cuidado
+resuelve: "Corrige la posición de los dientes y la mordida, para que tu boca funcione mejor y sea más fácil de mantener sana."
+paraQuien: "Para niños, con una primera revisión de ortodoncia hacia los 7 años, y para adultos a cualquier edad si las encías están sanas."
+tecnologia:
+  icono: scan-search
+  etiqueta: "Tecnología"
+  valor: "Escáner 3D iTero"
+galeria:
+- imagen: ../../assets/cms/servicios/ortodoncia-invisalign/alineadores-invisalign.webp
+  imagenAlt: "Una profesional de la clínica enseña unos alineadores transparentes Invisalign"
+- imagen: ../../assets/cms/servicios/ortodoncia-invisalign/gabinete-blanco.webp
+  imagenAlt: "Gabinete de Up Estudio Dental, blanco y luminoso"
+profesionales:
+- persona: cristina
+  nota: "Más de 25 años en ortodoncia"

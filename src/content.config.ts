@@ -26,6 +26,14 @@ const servicios = defineCollection({
       imagen: image(),
       imagenAlt: z.string(),
       entradilla: z.string(),
+      // Presentación en /tratamientos y en la portada (capítulos)
+      destacado: z.boolean().default(false),
+      grupo: z.enum(["cuidado", "molestia"]).default("cuidado"),
+      resuelve: texto,
+      paraQuien: texto,
+      tecnologia: z.object({ icono: z.enum(["scan-search", "smile", "zap"]).default("scan-search"), etiqueta: texto, valor: texto }).nullish(),
+      galeria: lista(z.object({ imagen: image(), imagenAlt: z.string() })),
+      profesionales: lista(z.object({ persona: z.string(), nota: texto })),
       datos: lista(z.object({ icono: z.enum(["euro", "clock", "repeat", "calendar"]).default("euro"), etiqueta: texto, valor: texto })),
       pasos: z.object({ titulo: texto, items: lista(tituloYTexto) }).nullish(),
       incluye: z.object({ titulo: texto, items: lista(z.string()), boton: texto }).nullish(),
@@ -35,19 +43,6 @@ const servicios = defineCollection({
       preguntas: z.object({ titulo: texto, items: lista(z.object({ pregunta: z.string(), respuesta: z.string() })) }).nullish(),
       avisoCancelacion: z.boolean().default(false),
       cierre: z.object({ titulo: z.string(), texto: texto, mensajeWhatsapp: texto }),
-    }),
-});
-
-const especialidades = defineCollection({
-  loader: glob({ pattern: "*.yaml", base: "./src/content/especialidades" }),
-  schema: ({ image }) =>
-    z.object({
-      titulo: z.string(),
-      orden: z.number().default(10),
-      linea: z.string(),
-      imagen: image(),
-      imagenAlt: z.string(),
-      enlace: z.string().default("/contacto"),
     }),
 });
 
@@ -67,4 +62,4 @@ const equipo = defineCollection({
     }),
 });
 
-export const collections = { servicios, especialidades, equipo };
+export const collections = { servicios, equipo };

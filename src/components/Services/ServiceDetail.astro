@@ -60,7 +60,7 @@ const citaWhatsApp = whatsappLink(`Hola, me gustaría pedir cita para ${d.titulo
                         </div>
                     )}
                     {preguntasJuntoAPasos && (
-                        <div class="flex flex-col gap-8">
+                        <div class="flex flex-col gap-8 scroll-mt-28" id="preguntas">
                             <Sub class="up-h3">{d.preguntas?.titulo || "Preguntas frecuentes"}</Sub>
                             <Accordion items={preguntas} openFirst />
                         </div>
@@ -126,7 +126,7 @@ const citaWhatsApp = whatsappLink(`Hola, me gustaría pedir cita para ${d.titulo
 
         {
             preguntas.length > 0 && !preguntasJuntoAPasos && (
-                <div class="flex max-w-3xl flex-col gap-8">
+                <div class="flex max-w-3xl flex-col gap-8 scroll-mt-28" id="preguntas">
                     <Sub class="up-h3">{d.preguntas?.titulo || "Preguntas frecuentes"}</Sub>
                     <Accordion items={preguntas} openFirst />
                 </div>
